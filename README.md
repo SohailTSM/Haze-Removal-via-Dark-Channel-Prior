@@ -79,6 +79,7 @@ data/REVIDE/{Train,Test}/{hazy,gt}/<sequence>/00000.JPG  REVIDE indoor video
 - **SOTS:** the official RESIDE Dropbox link is dead. A mirror is `SOTS.zip` from the Hugging
   Face dataset `desonglll/reside-SOTS`.
 - **REVIDE:** from the Google Drive link in the `BookerDeWitt/REVIDE_Dataset` GitHub repository.
+- **Both datasets** are also in this Google Drive folder: [DIP_data](https://drive.google.com/drive/folders/1R891gzap0dW_pd3wntYZEsm0eVhREk-E?usp=sharing)
 
 ## Running
 
