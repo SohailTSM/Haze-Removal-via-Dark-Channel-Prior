@@ -13,6 +13,20 @@
 \usepackage[hidelinks]{hyperref}
 
 \graphicspath{{figures/}}
+
+% Keep every figure and table inside its own section and subsection, next to the text that discusses it.
+\usepackage[section]{placeins}
+\makeatletter
+\let\plainsubsection\subsection
+\renewcommand{\subsection}{\FloatBarrier\plainsubsection}
+\makeatother
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
 \setlist{itemsep=2pt,topsep=4pt}
 \newcommand{\tran}{\tilde{t}}
 \newcommand{\code}[1]{\texttt{#1}}
@@ -53,7 +67,7 @@ $-\ln t$) for figures and debugging.
 %======================================================================
 \section{Implementation}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering\small
 \caption{Pipeline stages (\code{dcp/}). Defaults from the proposal: $15\times15$ patch, $\omega=0.95$,
 top 0.1\%, $t_0=0.1$.}
@@ -89,7 +103,7 @@ only as an array library: there is no learned component and no autograd. This re
 conjugate-gradient solver, planned to come from SciPy, is our own. OpenCV's erosion and guided filter are
 used only inside tests, as references for our versions.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{refinement_maps.png}
 \caption{Transmission maps for SOTS outdoor image \code{0002\_0.8\_0.08} (white = clear, black = dense
@@ -123,7 +137,7 @@ SOTS~\cite{li2019reside} has 500 indoor and 500 outdoor synthetic hazy images wi
 ground truths are centre-cropped to the hazy image's size). We report PSNR, SSIM and CIEDE2000
 (scikit-image). Every number below is on \textbf{all 1000 images}, including soft matting.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering\small
 \caption{Refinement methods on full SOTS. Runtime is the median per image (20 images per subset, warm
 device, on AC power), indoor / outdoor. Intel i7-13700HX CPU, NVIDIA RTX 4060 Laptop GPU.}
@@ -153,7 +167,7 @@ single-image half.
         overhead and take the same time.
 \end{itemize}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering\small
 \caption{One-factor-at-a-time ablation on full SOTS (mean PSNR / SSIM; default in bold, the other factors
 fixed at their defaults).}
@@ -197,7 +211,7 @@ Factor & Value & Indoor & Outdoor \\
 We keep the paper's defaults as the reported baseline and do not pick a ``best'' setting from these
 numbers, which would amount to tuning on the test set.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{ablation_psnr.png}
 \caption{Mean PSNR for each ablation factor on full SOTS.}

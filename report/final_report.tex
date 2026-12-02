@@ -15,15 +15,31 @@
 \usepackage[hidelinks]{hyperref}
 
 \graphicspath{{figures/}}
+
+% Keep every figure and table inside its own section and subsection, next to the text that discusses it.
+\usepackage[section]{placeins}
+\makeatletter
+\let\plainsubsection\subsection
+\renewcommand{\subsection}{\FloatBarrier\plainsubsection}
+\makeatother
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
 \setlist{itemsep=2pt,topsep=4pt}
 \newcommand{\tran}{\tilde{t}}
 \newcommand{\code}[1]{\texttt{#1}}
+
+\newcommand{\coderepo}{\url{https://github.com/SohailTSM/Haze-Removal-via-Dark-Channel-Prior}}
 
 \title{\textbf{Single Image Haze Removal via Dark Channel Prior,\\
 with a Temporally Consistent Video Extension}\\[4pt]
 \large CS7.404 Digital Image Processing --- Final Project Report}
 \author{Sohail Memon (2025201075) \and Kathan Patel (2025201039) \and Md Taufique Hussain (2025202007)}
-\date{}
+\date{\small Code: \coderepo}
 
 \begin{document}
 \maketitle
@@ -231,7 +247,7 @@ involved. This replaced the planned NumPy/SciPy implementation at the team's req
 solver, planned to come from SciPy, is now our own. A test checks that GPU and CPU outputs agree for every
 refinement method.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering\small
 \caption{Origin of each component. Library components are infrastructure; every stage of the method is ours.}
 \label{tab:scratch}
@@ -312,7 +328,7 @@ within one session.
 
 \subsection{Single-image benchmark on SOTS}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering\small
 \caption{Default DCP ($15\times15$ patch, $\omega=0.95$, brightest-pixel $A$, guided filter, $t_0=0.1$) on the
 full SOTS test set. The published indoor DCP figure is from the RESIDE benchmark~\cite{li2019reside}.}
@@ -335,7 +351,7 @@ however, in the same range, and the ablation below shows that these choices move
 
 \subsection{Transmission refinement: quality versus runtime}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering\small
 \caption{Refinement methods on full SOTS: mean quality and median runtime per image. Quality is the same on
 both devices.}
@@ -354,7 +370,7 @@ Fast guided ($s=4$) & 19.80 & 0.854 & 7.47 & 17.00 & 0.853 & 10.78 & 30.2 / 21.9
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{refinement_tradeoff.png}
 \caption{Quality against runtime for each refinement method, on GPU and CPU (log time axis). Soft matting
@@ -362,7 +378,7 @@ costs two orders of magnitude more time than the guided filter for no gain in PS
 \label{fig:tradeoff}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{refinement_maps.png}
 \caption{Transmission maps for SOTS outdoor image \code{0002\_0.8\_0.08}. The raw $\tran$ is blocky at the
@@ -387,7 +403,7 @@ Table~\ref{tab:refine} and Figs.~\ref{fig:tradeoff}--\ref{fig:maps} give the hea
 
 \subsection{One-factor-at-a-time ablation}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering\small
 \caption{Ablation on full SOTS: each factor varied around the default (bold), the others fixed.}
 \label{tab:ablation}
@@ -419,7 +435,7 @@ Factor & Value & PSNR & SSIM & PSNR & SSIM \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{ablation_psnr.png}
 \caption{Mean PSNR for each ablation factor (default values in bold on the axis).}
@@ -443,7 +459,7 @@ the ground truth implies, so any change that dehazes less raises PSNR. Section~\
 
 \subsection{Diagnosing temporal flicker}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering\small
 \caption{Flicker diagnosis on REVIDE Test. The normalised flicker index minus 1 is the excess flicker that
 dehazing adds. Shares are fractions of V0's excess removed by freezing $A$ at the sequence median
@@ -508,7 +524,7 @@ So the flicker that survives a stable $A$ is mostly the recovery step amplifying
 changes by $1/t$. No temporal smoothing of $A$ or $T$ can remove it; doing so would require damping the
 amplification itself, for example a higher $t_0$ where the haze is dense.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering\small
 \caption{Flicker by transmission quartile, with $A$ frozen (mean over the 6 REVIDE test sequences). Each
 change is relative to the clean video's change in the same pixels.}
@@ -525,7 +541,7 @@ Quartile ($t$ range) & Mean $t$ & Hazy input & Predicted (input$/t$) & Dehazed \
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.75\textwidth]{flicker_by_transmission.png}
 \caption{Frame-to-frame change relative to the clean video, by transmission quartile, with $A$ frozen. The
@@ -536,7 +552,7 @@ dense, following the $1/t$ amplification of the input's own changes.}
 
 \subsection{Temporal variants on REVIDE}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering\small
 \caption{Temporal variants on REVIDE Test (mean over the 6 sequences). The ROI standard deviation of the clean
 video is 6.93 grey levels.}
@@ -561,7 +577,7 @@ V3 & 0.9 & 11.67 & 0.635 & 2.272 & 14.53 \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.78\textwidth]{fidelity_vs_stability.png}
 \caption{Fidelity against temporal stability on REVIDE. Down and to the left of V0 is better stability at a
@@ -590,7 +606,7 @@ white walls and ceilings, where DCP over-dehazes; Section~\ref{sec:sky} shows th
 DIS flow computations and remap run on the CPU through OpenCV and dominate the frame time. A GPU flow
 implementation would be needed for real-time V3.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering\small
 \caption{Throughput on REVIDE sequence E006 ($960\times638$, fast guided filter), frames per second.}
 \label{tab:fps}
@@ -607,7 +623,7 @@ CPU (i7-13700HX)      & 4.5 & 4.6 & 4.4 & 3.1 \\
 \subsection{Failure mode: bright, colourless regions}
 \label{sec:sky}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering\small
 \caption{Default DCP PSNR against the bright-colourless fraction.}
 \label{tab:skycorr}
@@ -622,7 +638,7 @@ REVIDE       & 284 & 0.35 & $-0.01$ & 11.72 & 12.09 \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{psnr_vs_sky_fraction.png}
 \caption{Top: DCP PSNR against the bright-colourless fraction, with bin means. Bottom: PSNR change at a
@@ -636,7 +652,7 @@ where these regions are mostly sky, PSNR falls steadily as they grow ($r=-0.43$)
 ($r=-0.17$, 1.5\,dB). On REVIDE there is no correlation, because DCP performs poorly on whole frames there,
 not only on the bright regions.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering\small
 \caption{Mitigation: mean PSNR over the whole image, inside the detected regions and elsewhere. ``Targeted''
 raises the floor only inside the detected regions; ``global'' (control) raises it everywhere.}
@@ -663,14 +679,14 @@ Global & 0.70 & 24.42 & 29.21 & 23.80 & 17.96 & 24.22 & 17.40 & 18.20 & 21.70 & 
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{floor_sweep.png}
 \caption{Mean PSNR as the floor is raised inside the detected regions (targeted) or everywhere (global).}
 \label{fig:floorsweep}
 \end{figure}
 
-\begin{figure}[p]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.97\textwidth]{failure_examples.png}
 \caption{The worst default-DCP results among images that are at least 30\% bright and colourless, two scenes
@@ -755,11 +771,51 @@ on a GPU array backend with no learned components. The main findings are:
 Two directions follow from these results: limiting the $1/t$ amplification of temporal noise in the recovery
 step, and moving optical flow to the GPU so that V3 runs in real time.
 
-\paragraph{Reproducibility.} Every number and figure in this report can be regenerated with
-\code{python scripts/run\_all.py}. The run executes the tests, the SOTS benchmark and ablations, the timing,
+\paragraph{Code and reproducibility.} The code, results, figures and presentation are at
+\coderepo. Every number and figure in this report
+can be regenerated with \code{python scripts/run\_all.py}. The run executes the tests, the SOTS benchmark and ablations, the timing,
 the REVIDE sweep and diagnosis, the failure analysis and the demonstration videos (side-by-side V0/V1/V3 clips
 and transmission maps for sequence E006), and then rebuilds the summary tables and figures.
 \code{eval/video\_fps.py} produces the FPS table. The README lists the data sources and setup.
+
+%======================================================================
+\section{Individual Contributions}
+\label{sec:contributions}
+
+Each member owned one part of the proposal, from method to code to results, and wrote the matching
+sections of this report. The code paths refer to the repository linked on the first page.
+
+\paragraph{Sohail Memon (2025201075).}
+\begin{itemize}
+  \item Project proposal: problem statement, the scattering-model formulation, and the plan for the video
+        variants and the failure-case study; team repository.
+  \item Failure-case analysis (Objective 6): the bright-colourless detector, the PSNR study on SOTS and
+        REVIDE, the region-specific transmission floor and the global-floor control
+        (\code{dcp/sky.py}, \code{eval/sky\_analysis.py}; Sections~\ref{sec:sky-method} and~\ref{sec:sky}).
+  \item Demonstration material and the final presentation: side-by-side videos and transmission maps
+        (\code{scripts/make\_demo.py}, \code{presentation/}).
+\end{itemize}
+
+\paragraph{Kathan Patel (2025201039).}
+\begin{itemize}
+  \item Single-image pipeline (Objectives 1--2): van Herk / Gil--Werman min filter, dark channel,
+        atmospheric light, transmission, recovery, guided and fast guided filters, matting Laplacian with the
+        conjugate-gradient solver, and the GPU backend (\code{dcp/}).
+  \item Synthetic round-trip test and the unit-test suite (\code{tests/}).
+  \item SOTS benchmark, ablation and runtime measurements (\code{eval/bench\_sots.py},
+        \code{eval/timing.py}; the SOTS, refinement and ablation results), Report~1, and the
+        reproducibility scripts (\code{scripts/run\_all.py}, \code{README.md}).
+\end{itemize}
+
+\paragraph{Md Taufique Hussain (2025202007).}
+\begin{itemize}
+  \item Video extension (Objective 5): optical flow, warping, the occlusion mask and the temporal variants
+        V0--V3 (\code{dcpvid/flow.py}, \code{dcpvid/temporal.py}).
+  \item Temporal metrics and the REVIDE benchmark: flicker index, ROI variance and throughput
+        (\code{eval/temporal\_metrics.py}, \code{eval/bench\_revide.py}, \code{eval/video\_fps.py}).
+  \item Flicker diagnosis (Objective 4), including the clean-video-flow check and the breakdown by
+        transmission (\code{dcpvid/diagnose.py}; the flicker-diagnosis and temporal-variant results).
+\end{itemize}
 
 %======================================================================
 \begin{thebibliography}{9}
